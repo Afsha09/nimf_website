@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nippon India Mutual Funds Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+
+    /* Navbar Styling */
+    .navbar {
+      background-color: #e60000 !important;
+    }
+
+    .navbar-brand {
+      font-weight: 600;
+    }
+
+    .fund-card {
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      padding: 20px;
+      margin-bottom: 20px;
+      transition: transform 0.2s;
+    }
+
+    .fund-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .fund-card h5 {
+      color: #e60000;
+    }
+
+    .fund-card button {
+      background-color: #e60000;
+      border: none;
+    }
+
+    .fund-card button:hover {
+      background-color: #ff6600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ✅ Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Nippon India MF</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="#" onclick="showSection('home')">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" onclick="showSection('profile')">Profile</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" onclick="logout()">Logout</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ✅ Home Section -->
+  <div class="container mt-4" id="home">
+    <div class="text-center mb-4">
+      <h2>Welcome to Nippon India Mutual Funds</h2>
+      <p id="welcomeUser" class="text-muted"></p>
+    </div>
+
+    <div class="row">
+      <div class="col-md-4">
+        <div class="fund-card">
+          <h5>Nippon India Small Cap Fund</h5>
+          <p>Equity Scheme — <strong>Very High Risk</strong></p>
+          <p>Performance: +20.51% since inception</p>
+          <button class="btn btn-danger w-100">Invest Now</button>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="fund-card">
+          <h5>Nippon India Large Cap Fund</h5>
+          <p>Equity Scheme — <strong>Very High Risk</strong></p>
+          <p>Performance: +12.91% since inception</p>
+          <button class="btn btn-danger w-100">Invest Now</button>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="fund-card">
+          <h5>Nippon India Bond Fund</h5>
+          <p>Other Scheme — <strong>Low Risk</strong></p>
+          <p>Performance: +6.21% since inception</p>
+          <button class="btn btn-danger w-100">Invest Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ Profile Section -->
+  <div class="container mt-5" id="profile" style="display:none;">
+    <h2 class="text-center mb-4">User Profile</h2>
+    <form id="profileForm" class="mx-auto" style="max-width:600px;">
+      <div class="mb-3">
+        <label for="profileName" class="form-label">Full Name</label>
+        <input type="text" class="form-control" id="profileName" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="profileEmail" class="form-label">Email</label>
+        <input type="email" class="form-control" id="profileEmail" readonly>
+      </div>
+
+      <div class="mb-3">
+        <label for="profilePhone" class="form-label">Phone Number</label>
+        <input type="text" class="form-control" id="profilePhone" placeholder="Enter phone number">
+      </div>
+
+      <div class="mb-3">
+        <label for="profilePAN" class="form-label">PAN Number</label>
+        <input type="text" class="form-control" id="profilePAN" placeholder="Enter PAN number">
+      </div>
+
+      <div class="mb-3">
+        <label for="profileAddress" class="form-label">Address</label>
+        <textarea class="form-control" id="profileAddress" rows="3" placeholder="Enter your address"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-danger w-100">Save Profile</button>
+    </form>
+  </div>
+
+  <!-- ✅ Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // --- USER AUTH CHECK ---
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (!user) {
+      window.location.href = "index.html";
+    } else {
+      document.getElementById("welcomeUser").innerText = `Hello, ${user.name}!`;
+      document.getElementById("profileName").value = user.name || "";
+      document.getElementById("profileEmail").value = user.email || "";
+      
+      // Load saved profile if exists
+      const savedProfile = JSON.parse(localStorage.getItem("userProfile_" + user.email));
+      if (savedProfile) {
+        document.getElementById("profilePhone").value = savedProfile.phone || "";
+        document.getElementById("profilePAN").value = savedProfile.pan || "";
+        document.getElementById("profileAddress").value = savedProfile.address || "";
+      }
+    }
+
+    // --- NAVIGATION ---
+    function showSection(sectionId) {
+      document.getElementById("home").style.display = "none";
+      document.getElementById("profile").style.display = "none";
+      document.getElementById(sectionId).style.display = "block";
+    }
+
+    // --- LOGOUT ---
+    function logout() {
+      localStorage.removeItem("loggedInUser");
+      window.location.href = "index.html";
+    }
+
+    // --- SAVE PROFILE ---
+    document.getElementById("profileForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const updatedProfile = {
+        phone: document.getElementById("profilePhone").value,
+        pan: document.getElementById("profilePAN").value,
+        address: document.getElementById("profileAddress").value
+      };
+      localStorage.setItem("userProfile_" + user.email, JSON.stringify(updatedProfile));
+      alert("Profile saved successfully!");
+    });
+  </script>
+</body>
+</html>
